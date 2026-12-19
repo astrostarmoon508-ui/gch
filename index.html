@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dandy's World Character Hub | Toons, Twisteds, Trinkets, Calculator &amp; Squad Builder</title>
+  <meta name="description" content="Complete, verified database and build toolkit for Roblox Dandy's World: 44 Toons, 44 Twisteds, 60 Trinkets, Mastery Quests & Skins, Side-by-Side Stat Calculator, 8-Toon Squad Builder, and Items/Cards/Debuffs reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-inner">D</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Dandy's World</span>
+          <span class="brand-subtitle">Gardenview Character Hub</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#hub" data-open-hub="toons">Toons</a></li>
+          <li><a href="#hub" data-open-hub="twisteds">Twisteds</a></li>
+          <li><a href="#hub" data-open-hub="trinkets">Trinkets</a></li>
+          <li><a href="#hub" data-open-hub="machines">Machines</a></li>
+          <li><a href="#hub" data-open-hub="compare">Compare</a></li>
+          <li><a href="#hub" data-open-hub="squad">Squad</a></li>
+          <li><a href="#hub" data-open-hub="reference">Items &amp; Cards</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-eyebrow">Verified Wiki Database · Updated Dec 2026</span>
+          <h1 id="main-content" tabindex="-1">
+            Meet Every <span class="rainbow-text">Gardenview Toon</span>
+          </h1>
+          <p class="hero-lead">
+            Explore accurate star ratings, Mastery quests, Twisted counterparts, all 60 Trinkets, a real-math Stat Calculator, an 8-Toon Elevator Squad Builder, and Items/Cards/Debuffs references.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-hub="toons">Browse 44 Toons →</button>
+            <button type="button" class="btn btn-crimson" data-open-hub="twisteds">44 Twisteds</button>
+            <button type="button" class="btn btn-secondary" data-open-hub="machines">7 Machines &amp; Sim</button>
+            <button type="button" class="btn btn-secondary" data-open-hub="compare">Compare &amp; Calc</button>
+            <button type="button" class="btn btn-secondary" data-open-hub="squad">8-Toon Squad</button>
+          </div>
+
+          <ul class="hero-metrics" aria-label="Database highlights">
+            <li>
+              <span class="metric-value">40</span>
+              <span class="metric-label">Playable Toons</span>
+            </li>
+            <li>
+              <span class="metric-value">44</span>
+              <span class="metric-label">Twisted Forms</span>
+            </li>
+            <li>
+              <span class="metric-value">60</span>
+              <span class="metric-label">Trinkets</span>
+            </li>
+            <li>
+              <span class="metric-value">240</span>
+              <span class="metric-label">Mastery Quests</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-stage-label">
+            <span>Featured Gardenview Cast</span>
+            <span class="hero-stage-badge">Toon · Twisted · Mastery</span>
+          </div>
+          <div class="hero-cast-grid">
+            <button type="button" class="hero-cast-btn" data-open-toon="dandy">
+              <img src="images/dandy.png" alt="Dandy official render" width="104" height="104" fetchpriority="high">
+              <span>Dandy</span>
+            </button>
+            <button type="button" class="hero-cast-btn" data-open-toon="astro">
+              <img src="images/astro.png" alt="Astro official render" width="104" height="104">
+              <span>Astro</span>
+            </button>
+            <button type="button" class="hero-cast-btn" data-open-toon="pebble">
+              <img src="images/pebble.png" alt="Pebble official render" width="104" height="104">
+              <span>Pebble</span>
+            </button>
+            <button type="button" class="hero-cast-btn" data-open-toon="shelly">
+              <img src="images/shelly.png" alt="Shelly official render" width="104" height="104">
+              <span>Shelly</span>
+            </button>
+            <button type="button" class="hero-cast-btn" data-open-toon="sprout">
+              <img src="images/sprout.png" alt="Sprout official render" width="104" height="104">
+              <span>Sprout</span>
+            </button>
+            <button type="button" class="hero-cast-btn" data-open-toon="vee">
+              <img src="images/vee.png" alt="Vee official render" width="104" height="104">
+              <span>Vee</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Database Hub -->
+    <div class="main-container" id="hub">
+      <!-- Accessible Hub Switcher Tabs (single horizontal row) -->
+      <div class="hub-tablist" role="tablist" aria-label="Database sections">
+        <button type="button" role="tab" id="tab-toons" class="hub-tab" data-hub="toons" aria-selected="true">
+          <span>All Toons</span>
+          <span class="tab-count">44</span>
+        </button>
+        <button type="button" role="tab" id="tab-twisteds" class="hub-tab" data-hub="twisteds" aria-selected="false" tabindex="-1">
+          <span>Twisted Counterparts</span>
+          <span class="tab-count">44</span>
+        </button>
+        <button type="button" role="tab" id="tab-trinkets" class="hub-tab" data-hub="trinkets" aria-selected="false" tabindex="-1">
+          <span>Trinkets &amp; Loadout</span>
+          <span class="tab-count">60</span>
+        </button>
+        <button type="button" role="tab" id="tab-machines" class="hub-tab" data-hub="machines" aria-selected="false" tabindex="-1">
+          <span>Machines</span>
+          <span class="tab-count">7</span>
+        </button>
+        <button type="button" role="tab" id="tab-compare" class="hub-tab" data-hub="compare" aria-selected="false" tabindex="-1">
+          <span>Compare &amp; Calc</span>
+        </button>
+        <button type="button" role="tab" id="tab-squad" class="hub-tab" data-hub="squad" aria-selected="false" tabindex="-1">
+          <span>8-Toon Squad</span>
+        </button>
+        <button type="button" role="tab" id="tab-reference" class="hub-tab" data-hub="reference" aria-selected="false" tabindex="-1">
+          <span>Items, Cards &amp; Debuffs</span>
+          <span class="tab-count">63</span>
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: TOONS -->
+      <div id="panel-toons" role="tabpanel" aria-labelledby="tab-toons">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>Toon Directory</h2>
+            <p id="resultsStatus" class="results-status" aria-live="polite">Loading characters…</p>
+          </div>
+
+          <div class="controls-panel">
+            <div class="controls-top">
+              <div class="field-group search-group">
+                <label for="searchInput">Search Toons, Abilities, or Lore IDs</label>
+                <div class="search-wrap">
+                  <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                  </svg>
+                  <input id="searchInput" type="search" class="search-input" placeholder="Try Astro, Pebble, Distractor, Nap Time, M-001, Ornaments…" autocomplete="off">
+                  <button type="button" id="searchClear" class="search-clear" aria-label="Clear Toon search" hidden>×</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="roleSelect">Playstyle Role</label>
+                <select id="roleSelect" class="control-select">
+                  <option value="all">All Roles</option>
+                  <option value="extractor">Extractor</option>
+                  <option value="distractor">Distractor</option>
+                  <option value="support">Support</option>
+                  <option value="healer">Healer</option>
+                  <option value="survivalist">Survivalist</option>
+                  <option value="stealth">Stealth</option>
+                  <option value="challenge">Challenge</option>
+                  <option value="npc">Lethal / NPC</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="sortSelect">Sort By</label>
+                <select id="sortSelect" class="control-select">
+                  <option value="default">Category (Mains First)</option>
+                  <option value="name">Name (A–Z)</option>
+                  <option value="newest">Newest Released</option>
+                  <option value="extraction">Highest Extraction Speed</option>
+                  <option value="speed">Highest Movement Speed</option>
+                  <option value="stealth">Highest Stealth</option>
+                  <option value="skillCheck">Highest Skill Check</option>
+                  <option value="stamina">Highest Stamina</option>
+                  <option value="cost">Lowest Unlock Cost</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="filterPills" class="filter-pills" role="group" aria-label="Filter Toons by category"></div>
+          </div>
+
+          <div id="toonGrid" class="toon-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: TWISTED COUNTERPARTS -->
+      <div id="panel-twisteds" role="tabpanel" aria-labelledby="tab-twisteds" hidden="until-found">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>Twisted Counterparts</h2>
+            <p id="twistedStatus" class="results-status" aria-live="polite">Loading Twisteds…</p>
+          </div>
+
+          <div class="controls-panel is-twisted-panel">
+            <div class="controls-top two-col">
+              <div class="field-group search-group">
+                <label for="twistedSearchInput">Search Twisteds, Mechanics, Debuffs, or Trinket Drops</label>
+                <div class="search-wrap">
+                  <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                  </svg>
+                  <input id="twistedSearchInput" type="search" class="search-input" placeholder="Try Pebble, One-Shot, Blackout, Slow, Satchel, Capsule, Star Pillow…" autocomplete="off">
+                  <button type="button" id="twistedSearchClear" class="search-clear" aria-label="Clear Twisted search" hidden>×</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="twistedSortSelect">Sort Twisteds By</label>
+                <select id="twistedSortSelect" class="control-select">
+                  <option value="rarity">Threat Rarity (Lethal → Common)</option>
+                  <option value="speed">Fastest Chase Speed</option>
+                  <option value="name">Name (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="twistedFilterPills" class="filter-pills" role="group" aria-label="Filter Twisteds by threat rarity"></div>
+          </div>
+
+          <div id="twistedGrid" class="toon-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 3: TRINKETS & 2-SLOT LOADOUT TESTER -->
+      <div id="panel-trinkets" role="tabpanel" aria-labelledby="tab-trinkets" hidden="until-found">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>Trinkets Database &amp; Loadout Tester</h2>
+            <p id="trinketStatus" class="results-status" aria-live="polite">Loading Trinkets…</p>
+          </div>
+
+          <section class="loadout-tray" aria-label="Interactive 2-Slot Trinket Loadout Tester">
+            <div class="loadout-header">
+              <h3>2-Slot Loadout Tester</h3>
+              <div class="loadout-presets" role="group" aria-label="Popular preset Trinket builds">
+                <button type="button" class="preset-btn" data-preset="extractor">Extractor Meta</button>
+                <button type="button" class="preset-btn" data-preset="skillcheck">Skill-Check Shredder</button>
+                <button type="button" class="preset-btn" data-preset="distractor">Distractor Speed</button>
+                <button type="button" class="preset-btn" data-preset="floorspeed">Permanent +10% Speed</button>
+                <button type="button" class="preset-btn" data-preset="survival">Solo Survival</button>
+              </div>
+            </div>
+
+            <div class="loadout-grid">
+              <div class="loadout-toon-box">
+                <div class="field-group">
+                  <label for="loadoutToonSelect">Selected Playable Toon</label>
+                  <select id="loadoutToonSelect" class="control-select"></select>
+                </div>
+                <div id="loadoutToonPreview" class="loadout-toon-preview"></div>
+              </div>
+
+              <div id="loadoutSlot1" class="loadout-slot"></div>
+              <div id="loadoutSlot2" class="loadout-slot"></div>
+            </div>
+
+            <div id="loadoutSynergy" class="loadout-synergy"></div>
+          </section>
+
+          <div class="controls-panel is-trinket-panel">
+            <div class="controls-top">
+              <div class="field-group search-group">
+                <label for="trinketSearchInput">Search Trinkets, Effects, or Linked Twisteds</label>
+                <div class="search-wrap">
+                  <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                  </svg>
+                  <input id="trinketSearchInput" type="search" class="search-input" placeholder="Try Vee's Remote, Dog Plush, Stamina, Blackout, Astro, Tapes…" autocomplete="off">
+                  <button type="button" id="trinketSearchClear" class="search-clear" aria-label="Clear Trinket search" hidden>×</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="trinketSourceSelect">Unlock Source</label>
+                <select id="trinketSourceSelect" class="control-select">
+                  <option value="all">All Sources (60)</option>
+                  <option value="Dandy's Store">Dandy's Store (15)</option>
+                  <option value="Main Research">Main Research (5)</option>
+                  <option value="Regular Research">Regular Research (23)</option>
+                  <option value="Event Research">Event Research (12)</option>
+                  <option value="Lethal Research">Lethal Research (4)</option>
+                  <option value="Group Reward">Group Reward (1)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="trinketSortSelect">Sort Trinkets By</label>
+                <select id="trinketSortSelect" class="control-select">
+                  <option value="source">Source (Store &amp; Mains First)</option>
+                  <option value="name">Name (A–Z)</option>
+                  <option value="cost">Lowest Ichor Cost</option>
+                  <option value="bonus">Toon-Specific Bonus First</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="trinketFilterPills" class="filter-pills" role="group" aria-label="Filter Trinkets by stat category"></div>
+          </div>
+
+          <div id="trinketGrid" class="trinket-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 4: MACHINES VISUAL GUIDE & LIVE SIMULATOR -->
+      <div id="panel-machines" role="tabpanel" aria-labelledby="tab-machines" hidden="until-found">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>Machines Visual Guide &amp; Simulator</h2>
+            <p id="machineStatus" class="results-status" aria-live="polite">7 Machine Types · Interactive schematics &amp; live Skill Check practice</p>
+          </div>
+
+          <div class="controls-panel is-machine-panel">
+            <div class="field-group">
+              <label>Select a Machine Type to Inspect</label>
+              <div id="machineSelectorPills" class="filter-pills" role="group" aria-label="Select machine type"></div>
+            </div>
+          </div>
+
+          <div id="machineShowcase" class="machine-showcase"></div>
+
+          <section id="machineSimulatorCard" class="machine-sim-card" aria-label="Interactive Machine Practice Simulator">
+            <div class="machine-sim-head">
+              <div>
+                <span class="sim-eyebrow">Interactive Practice Sandbox</span>
+                <h3>Try It Live — Machine &amp; Skill Check Simulator</h3>
+              </div>
+              <div id="simModePills" class="filter-pills" role="group" aria-label="Simulator mechanic type">
+                <button type="button" class="filter-pill" data-sim-mode="default" aria-pressed="true">Default Bar</button>
+                <button type="button" class="filter-pill" data-sim-mode="circle" aria-pressed="false">Circle Ring</button>
+                <button type="button" class="filter-pill" data-sim-mode="treadmill" aria-pressed="false">Treadmill</button>
+                <button type="button" class="filter-pill" data-sim-mode="arcade" aria-pressed="false">Swimmy Barnaby</button>
+              </div>
+            </div>
+
+            <div class="sim-controls-bar">
+              <div class="field-group">
+                <label for="simToonSelect">Practice Toon</label>
+                <select id="simToonSelect" class="control-select"></select>
+              </div>
+              <div class="field-group">
+                <label for="simTrinketSelect">Practice Trinket</label>
+                <select id="simTrinketSelect" class="control-select">
+                  <option value="">None (Base Stats)</option>
+                  <option value="magnifying-glass">Magnifying Glass (+5% Great / -33% SC Size)</option>
+                  <option value="thinking-cap">Thinking Cap (+40 SC Size)</option>
+                  <option value="participation-award">Participation Award (+25% SC Chance)</option>
+                  <option value="dog-plush">Dog Plush (+10% Walk Speed)</option>
+                  <option value="speedy-shoes">Speedy Shoes (+5% Walk &amp; Run Speed)</option>
+                </select>
+              </div>
+              <div id="simStatChips" class="sim-stat-chips"></div>
+            </div>
+
+            <div class="sim-arena-grid">
+              <div class="sim-stage-wrap">
+                <div class="sim-progress-header">
+                  <span id="simProgressLabel">Machine Progress</span>
+                  <strong id="simProgressPct">0%</strong>
+                </div>
+                <div class="sim-progress-track" aria-hidden="true">
+                  <div id="simProgressFill" class="sim-progress-fill" style="inline-size: 0%"></div>
+                </div>
+
+                <div id="simStage" class="sim-stage"></div>
+
+                <div id="simFeedback" class="sim-feedback" aria-live="polite">
+                  Press <strong>Start Extraction</strong> to test this machine with your selected Toon!
+                </div>
+              </div>
+
+              <div class="sim-side-controls">
+                <button type="button" id="simStartBtn" class="btn btn-primary sim-main-btn">Start Extraction</button>
+                <button type="button" id="simActionBtn" class="btn sim-action-btn" disabled>Hit Skill Check (Space)</button>
+                <button type="button" id="simSprintBtn" class="btn btn-secondary sim-sprint-btn" hidden>Hold to Sprint (Shift)</button>
+                <button type="button" id="simResetBtn" class="btn btn-secondary btn-sm">Reset Machine</button>
+
+                <div id="simScoreboard" class="sim-scoreboard">
+                  <div class="sim-score-cell">
+                    <span>Great</span>
+                    <strong id="simGreatCount">0</strong>
+                  </div>
+                  <div class="sim-score-cell">
+                    <span>Good</span>
+                    <strong id="simGoodCount">0</strong>
+                  </div>
+                  <div class="sim-score-cell">
+                    <span>Miss</span>
+                    <strong id="simMissCount">0</strong>
+                  </div>
+                  <div class="sim-score-cell">
+                    <span>Time</span>
+                    <strong id="simElapsed">0.0s</strong>
+                  </div>
+                </div>
+                <p id="simHintText" class="sim-hint-text">Tip: You can press <kbd>Space</kbd> or click the action button.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 5: SIDE-BY-SIDE COMPARISON & REAL STAT CALCULATOR -->
+      <div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden="until-found">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>Side-by-Side Comparison &amp; Stat Calculator</h2>
+            <p class="results-status">Real wiki formulas · Compounding Trinket math · Twisted outwalk/outrun check</p>
+          </div>
+
+          <div class="compare-toolbar">
+            <div class="compare-conditions">
+              <div class="field-group">
+                <label for="compareFloorSelect">Floor Parity</label>
+                <select id="compareFloorSelect" class="control-select" style="min-block-size: 38px; padding: 6px 12px;">
+                  <option value="odd">Odd Floor (1, 3, 5…)</option>
+                  <option value="even">Even Floor (2, 4, 6…)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="compareLooeyHearts">Looey Hearts</label>
+                <select id="compareLooeyHearts" class="control-select" style="min-block-size: 38px; padding: 6px 12px;">
+                  <option value="3">3 Hearts (Base)</option>
+                  <option value="2">2 Hearts (+20% Speed)</option>
+                  <option value="1" selected>1 Heart (+40% Speed)</option>
+                </select>
+              </div>
+              <label class="cond-toggle">
+                <input type="checkbox" id="compareBlackout">
+                <span>Blackout (Eclipse boost)</span>
+              </label>
+              <label class="cond-toggle">
+                <input type="checkbox" id="comparePanic">
+                <span>Panic Mode (Vanity Mirror / Alarm)</span>
+              </label>
+            </div>
+            <button type="button" id="toggleThirdCompareBtn" class="btn btn-sm btn-secondary">Show 2 Columns</button>
+          </div>
+
+          <div id="compareGrid" class="compare-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 5: 8-TOON TEAM SQUAD BUILDER -->
+      <div id="panel-squad" role="tabpanel" aria-labelledby="tab-squad" hidden="until-found">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>8-Toon Elevator Squad Builder</h2>
+            <p id="squadStatus" class="results-status" aria-live="polite">4 / 8 Elevator Slots Filled</p>
+          </div>
+
+          <div class="squad-layout">
+            <div class="squad-slots-card">
+              <div class="squad-head">
+                <h3>Elevator Roster (Up to 8 Toons)</h3>
+                <div class="loadout-presets">
+                  <button type="button" class="preset-btn" data-squad-preset="meta">Balanced 8-Player Meta</button>
+                  <button type="button" class="preset-btn" data-squad-preset="speedrun">Extraction Rush</button>
+                  <button type="button" class="preset-btn" data-squad-preset="holiday">Holiday All-Stars</button>
+                  <button type="button" class="preset-btn" data-squad-preset="clear">Clear All</button>
+                </div>
+              </div>
+
+              <div id="squadSlotsGrid" class="squad-slots-grid"></div>
+
+              <div>
+                <div class="field-group" style="margin-block-end: 10px;">
+                  <label for="squadSearchInput">Add a Playable Toon to the Elevator</label>
+                  <input id="squadSearchInput" type="search" class="search-input" style="padding-inline-start: 14px;" placeholder="Filter Toons to add (e.g. Pebble, Sprout, Vee, Boxten)…" autocomplete="off">
+                </div>
+                <div id="squadPickerGrid" class="squad-picker-grid"></div>
+              </div>
+            </div>
+
+            <aside class="squad-analytics-card" aria-label="Squad Analysis">
+              <div class="squad-head">
+                <h3>Squad Analytics &amp; Aggro Order</h3>
+              </div>
+              <div id="squadRoles" class="role-pill-row"></div>
+              <div id="squadAlerts" class="squad-alerts"></div>
+              <div>
+                <h4 style="font-family: var(--font-display); font-size: 0.96rem; color: var(--accent-gold); margin-block-end: 8px;">
+                  Stealth Aggro Ladder (Lowest = Draws Twisteds First)
+                </h4>
+                <div id="squadAggroLadder" class="aggro-ladder"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 6: ITEMS, FLOOR CARDS & DEBUFFS QUICK-REFERENCE -->
+      <div id="panel-reference" role="tabpanel" aria-labelledby="tab-reference" hidden="until-found">
+        <div class="hub-panel-inner">
+          <div class="section-heading">
+            <h2>Items, Floor Cards &amp; Status Effects</h2>
+            <p id="refStatus" class="results-status" aria-live="polite">Showing 28 Items</p>
+          </div>
+
+          <div class="controls-panel is-ref-panel">
+            <div class="controls-top two-col">
+              <div class="field-group search-group">
+                <label for="refSearchInput">Search Items, Floor Cards, or Status Effects</label>
+                <div class="search-wrap">
+                  <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                  </svg>
+                  <input id="refSearchInput" type="search" class="search-input" placeholder="Try Valve, Health Kit, TIME'S UP, Slow, Tired, Candy, Lab…" autocomplete="off">
+                  <button type="button" id="refSearchClear" class="search-clear" aria-label="Clear reference search" hidden>×</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label>Reference Category</label>
+                <div id="refTypePills" class="filter-pills" role="group" aria-label="Switch reference type">
+                  <button type="button" class="filter-pill" data-ref-type="items" aria-pressed="true">Items <span class="pill-count">28</span></button>
+                  <button type="button" class="filter-pill" data-ref-type="cards" aria-pressed="false">Floor Cards <span class="pill-count">24</span></button>
+                  <button type="button" class="filter-pill" data-ref-type="status" aria-pressed="false">Debuffs &amp; Buffs <span class="pill-count">11</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="refGrid" class="ref-grid"></div>
+        </div>
+      </div>
+
+      <!-- Quick Reference Mechanics Section -->
+      <section id="guide" class="guide-section">
+        <div class="section-heading">
+          <h2>Gardenview Core Rules Quick Sheet</h2>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Star Budget &amp; Formulas</h3>
+            <ul>
+              <li><strong>Walk / Run Speed:</strong> <code>2.5 × (n + 3)</code> Walk (<code>10–20</code>) · <code>2.5 × (n + 7)</code> Run (<code>20–30</code>).</li>
+              <li><strong>Stamina / Stealth:</strong> <code>75 + 25n</code> Stamina (<code>100–200</code>) · <code>5 × (n − 1)</code> Stealth (<code>0–20</code>, Shrimpo <code>-99</code>).</li>
+              <li><strong>Extraction Speed:</strong> <code>0.75 / 0.85 / 1.00 / 1.20 / 1.50</code> u/s (<code>45</code> units per base Machine).</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>Twisted Threat Tiers</h3>
+            <ul>
+              <li><strong>Common &amp; Uncommon:</strong> Roamers and floor hazards (Blackouts, machine ghosts, fake capsules).</li>
+              <li><strong>Rare:</strong> Ranged grabbers (Goob, Scraps, Gigi), ceiling traps (Squirm), and meter hunters (Glisten).</li>
+              <li><strong>Main &amp; Lethal:</strong> Boss debuffs, high chase speeds (up to 26), and instant one-shots (Lethals ignore Savory Charm).</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>Trinkets &amp; Mastery</h3>
+            <ul>
+              <li>Equip up to <strong>2 Trinkets</strong> per run; percentage buffs compound multiplicatively.</li>
+              <li><strong>100% Research</strong> unlocks a Twisted's signature Trinket; <strong>6/6 Mastery Quests</strong> unlocks a Toon's <strong>Vintage Skin</strong> and often gates Main Characters!</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>Holiday Events &amp; The Labs</h3>
+            <ul>
+              <li><strong>Christmas / Easter / Halloween:</strong> Ornaments (Bobette), Baskets (Bassie), Pumpkins (Gourdy).</li>
+              <li><strong>The Labs (Full Release):</strong> Features Dessa &amp; Dioda, shop items like Extra Heart &amp; Glitter Glue, and Lab-exclusive Cards every floor.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <p>&copy; 2026 Dandy's World Character Hub · Fan-made educational reference, not affiliated with BlushCrunch Studio.</p>
+    <p>Character, Twisted, Trinket, Mastery, Item, Card, and Status Effect data sourced from the community Dandy's World Wiki (verified December 2026).</p>
+  </footer>
+
+  <!-- Native <dialog> Character, Twisted & Mastery Dossier -->
+  <dialog id="toonDialog" class="toon-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <div class="dialog-title-group">
+        <span id="dialogBadge" class="type-badge badge-main">Main</span>
+        <h1 id="dialogTitle">Toon Details</h1>
+      </div>
+      <div class="dialog-nav-controls">
+        <button type="button" id="dialogPrev" class="icon-btn" aria-label="Previous character">‹</button>
+        <button type="button" id="dialogNext" class="icon-btn" aria-label="Next character">›</button>
+        <button type="button" id="dialogClose" class="icon-btn" aria-label="Close character details" autofocus>×</button>
+      </div>
+    </div>
+
+    <div class="dialog-mode-bar" role="tablist" aria-label="Character dossier view">
+      <button type="button" role="tab" id="dialogModeNormal" class="mode-tab" data-dialog-mode="normal" aria-selected="true">
+        Normal Toon
+      </button>
+      <button type="button" role="tab" id="dialogModeTwisted" class="mode-tab" data-dialog-mode="twisted" aria-selected="false" tabindex="-1">
+        Twisted Counterpart
+      </button>
+      <button type="button" role="tab" id="dialogModeMastery" class="mode-tab" data-dialog-mode="mastery" aria-selected="false" tabindex="-1">
+        Mastery &amp; Skins
+      </button>
+    </div>
+
+    <div id="dialogBody" class="dialog-scroll-body"></div>
+  </dialog>
+
+  <script src="characters.js"></script>
+  <script src="twisteds.js"></script>
+  <script src="trinkets.js"></script>
+  <script src="mastery.js"></script>
+  <script src="reference.js"></script>
+  <script src="machines.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2532,6 +2532,125 @@ dialog.toon-dialog.is-twisted-dialog {
   flex-shrink: 0;
 }
 
+.skin-preview-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog-portrait-stage.is-skin-stage {
+  position: relative;
+}
+
+.dialog-portrait-stage.is-skin-stage img {
+  transition: opacity 0.18s ease, filter 0.2s ease, transform 0.2s ease;
+}
+
+.dialog-portrait-stage.is-skin-missing img {
+  opacity: 0.35;
+  filter: saturate(0.35) blur(1px);
+}
+
+.dialog-portrait-stage.is-vintage-fallback img {
+  filter: grayscale(1) contrast(1.18);
+}
+
+.skin-status-badge {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 12px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 12, 20, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+}
+
+.skin-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+}
+
+.skin-preview-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.skin-preview-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.skin-preview-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.skin-step-btn {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.skin-step-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.skin-step-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.profile-skin-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.profile-skin-current {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .skins-chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -2539,25 +2658,79 @@ dialog.toon-dialog.is-twisted-dialog {
 }
 
 .skin-chip {
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 6px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
+  font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.skin-chip.is-no-preview {
+  padding-inline-start: 10px;
+  opacity: 0.78;
+}
+
+.skin-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.skin-chip:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 .skin-chip.is-vintage {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.38);
   color: #fff;
 }
 
 .skin-chip.is-special {
-  background: rgba(255, 200, 12, 0.14);
-  border-color: rgba(255, 200, 12, 0.42);
+  background: rgba(255, 200, 12, 0.12);
+  border-color: rgba(255, 200, 12, 0.38);
   color: #fde68a;
+}
+
+.skin-chip.is-active,
+.skin-chip[aria-pressed='true'] {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: #34d399;
+  color: #ecfdf5;
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+}
+
+.skin-chip-thumb {
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: rgba(11, 12, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.skin-chip-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.skin-chip-label {
+  line-height: 1.2;
 }
 
 /* ---- 4. Items, Floor Cards & Status Effects Reference Hub ---- */

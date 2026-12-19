@@ -31,7 +31,7 @@ Scripts are loaded via plain `<script>` tags at the bottom of `index.html` (no E
 1. `characters.js` → `window.TOON_DATA` (`Array<Toon>`, 44 entries: 40 playable + 4 `category: 'Lethal'`)
 2. `twisteds.js` → `window.TWISTED_DATA` (`Array<Twisted>`, 44 entries)
 3. `trinkets.js` → `window.TRINKET_DATA` (`Array<Trinket>`, 60 entries)
-4. `mastery.js` → `window.MASTERY_DATA` (`Record<toonId, { quests: string[], skins: string[] }>`, 40 playable Toons)
+4. `mastery.js` → `window.MASTERY_DATA` (`Record<toonId, { quests: string[], skins: string[], skinImages?: Record<string, string> }>`, 40 playable Toons)
 5. `reference.js` → `window.REFERENCE_DATA` (`{ items: Array, cards: Array, statusEffects: Array }`)
 6. `machines.js` → `window.MACHINE_DATA` (`Array<Machine>`, 7 entries)
 7. `app.js` → Main application IIFE (`(() => { 'use strict'; ... })()`)
@@ -67,6 +67,7 @@ All datasets join on lowercase kebab/slug IDs:
   - `images/twisteds/<toonId>.webp` — 44 Twisted renders.
   - `images/trinkets/<trinketId>.webp` — 60 Trinket icons.
   - `images/items/<itemId>.webp` or `.png` — 28 Item icons.
+  - `images/skins/<toonId>/<skin-slug>.png|webp|jpg` — Toon skin renders mapped in `MASTERY_DATA[toonId].skinImages` (`Default` uses `TOON_DATA[].image`).
   - `images/machhines/` *(note the double `h`)* — contains 2 reference screenshots (`normal_done.jpe`, `normal_empty.jpe`) that are **not** referenced by `machines.js` or `app.js`. Do not assume `images/machines/` exists.
 - **Static counts in `index.html`**: Hero copy, buttons, metrics (`40 Playable Toons`, `44 Twisted Forms`, `60 Trinkets`, `240 Mastery Quests`), and `<meta name="description">` contain hardcoded counts. Update them if you add or remove database entries.
 - **Native `<dialog>`**: The character dossier uses `<dialog id="toonDialog" closedby="any">` in `index.html`.

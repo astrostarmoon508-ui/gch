@@ -163,7 +163,8 @@
     simTrinketId: '',
     // Dialog
     activeDialogId: null,
-    dialogMode: 'normal'
+    dialogMode: 'normal',
+    activeSkinByToon: {}
   };
 
   // DOM References
@@ -1264,6 +1265,94 @@
     });
   }
 
+  function getSkinInfo(char, skinName) {
+    const mData = MASTERY[char.id];
+    const skins = mData?.skins || ['Default'];
+    const resolvedName = skins.includes(skinName) ? skinName : 'Default';
+    const isDefault = resolvedName === 'Default';
+    const lower = resolvedName.toLowerCase();
+    const isVintage = lower.includes('vintage');
+    const isSpecial = !isVintage && (
+      lower.includes('star-time') ||
+      lower.includes('rainbow') ||
+      lower.includes('golden') ||
+      lower.includes('show-time') ||
+      lower.includes('snow-time') ||
+      lower.includes('spring-time') ||
+      lower.includes('spooky-time') ||
+      lower.includes('sleigh-time') ||
+      lower.includes('bear')
+    );
+    const localImg = isDefault ? char.image : (mData?.skinImages?.[resolvedName] || null);
+    const tag = isDefault
+      ? 'Default'
+      : isVintage
+        ? 'Mastery Reward'
+        : isSpecial
+          ? 'Special / Event'
+          : 'Store / Event';
+    return {
+      name: resolvedName,
+      image: localImg,
+      hasImage: Boolean(localImg),
+      isDefault,
+      isVintage,
+      isSpecial,
+      tag,
+      index: skins.indexOf(resolvedName),
+      total: skins.length
+    };
+  }
+
+  function getActiveSkinName(charId) {
+    return state.activeSkinByToon[charId] || 'Default';
+  }
+
+  function updateDialogSkinPreview(charId, skinName) {
+    const char = TOON_BY_ID.get(charId);
+    if (!char || !dialogBodyEl) return;
+    const info = getSkinInfo(char, skinName);
+    state.activeSkinByToon[char.id] = info.name;
+
+    const stage = dialogBodyEl.querySelector('.dialog-portrait-stage[data-skin-stage]');
+    const img = stage?.querySelector('img[data-skin-preview-img]');
+    const overlay = stage?.querySelector('[data-skin-status-badge]');
+    const nameEl = dialogBodyEl.querySelector('[data-skin-preview-name]');
+    const metaEl = dialogBodyEl.querySelector('[data-skin-preview-meta]');
+
+    if (img) {
+      const targetSrc = info.hasImage ? info.image : char.image;
+      img.src = targetSrc;
+      img.alt = info.hasImage
+        ? `${char.name} — ${info.name} skin render`
+        : `${char.name} default render (preview for ${info.name} not yet available)`;
+    }
+    if (stage) {
+      stage.classList.toggle('is-skin-missing', !info.hasImage && !info.isVintage);
+      stage.classList.toggle('is-vintage-fallback', !info.hasImage && info.isVintage);
+    }
+    if (overlay) {
+      if (info.hasImage) {
+        overlay.hidden = true;
+        overlay.textContent = '';
+      } else if (info.isVintage) {
+        overlay.hidden = false;
+        overlay.textContent = 'Simulated Vintage Preview';
+      } else {
+        overlay.hidden = false;
+        overlay.textContent = 'Official render coming soon';
+      }
+    }
+    if (nameEl) nameEl.textContent = info.name;
+    if (metaEl) metaEl.textContent = `${info.tag} · ${info.index + 1} / ${info.total}`;
+
+    dialogBodyEl.querySelectorAll('button[data-preview-skin]').forEach((btn) => {
+      const active = btn.dataset.previewSkin === info.name;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('is-active', active);
+    });
+  }
+
   function populateDialog(charId, mode = 'normal') {
     const char = TOON_BY_ID.get(charId);
     const twisted = TWISTED_BY_TOON_ID.get(charId);
@@ -1293,6 +1382,8 @@
       const skins = mData?.skins || ['Default'];
       const doneCount = quests.filter((_, i) => savedChecks.includes(i)).length;
       const pct = quests.length ? Math.round((doneCount / quests.length) * 100) : 0;
+      const activeSkin = getSkinInfo(char, getActiveSkinName(char.id));
+      const previewCount = skins.filter((sk) => getSkinInfo(char, sk).hasImage).length;
 
       const questsHtml = quests.length > 0
         ? `
@@ -1315,36 +1406,74 @@
         : `<p class="dialog-description">${escapeHtml(char.name)} is a Developer / Lethal NPC Toon and does not have standard player Mastery Quests.</p>`;
 
       const skinsHtml = skins.map((sk) => {
-        const lower = sk.toLowerCase();
-        const cls = lower.includes('vintage') ? 'is-vintage'
-          : (lower.includes('star-time') || lower.includes('rainbow') || lower.includes('golden')) ? 'is-special' : '';
-        return `<span class="skin-chip ${cls}">${escapeHtml(sk)}</span>`;
+        const info = getSkinInfo(char, sk);
+        const cls = [
+          info.isVintage ? 'is-vintage' : info.isSpecial ? 'is-special' : '',
+          info.name === activeSkin.name ? 'is-active' : '',
+          info.hasImage ? 'has-preview' : 'is-no-preview'
+        ].filter(Boolean).join(' ');
+        const thumbHtml = info.hasImage
+          ? `<img class="skin-chip-thumb" src="${escapeHtml(info.image)}" alt="" width="28" height="28" loading="lazy">`
+          : `<span class="skin-chip-dot" aria-hidden="true"></span>`;
+        const titleAttr = info.hasImage ? `Preview ${sk}` : `${sk} (official render coming soon)`;
+        return `
+          <button type="button" class="skin-chip ${cls}" data-preview-skin="${escapeHtml(sk)}" aria-pressed="${info.name === activeSkin.name ? 'true' : 'false'}" title="${escapeHtml(titleAttr)}">
+            ${thumbHtml}
+            <span class="skin-chip-label">${escapeHtml(sk)}</span>
+          </button>
+        `;
       }).join('');
+
+      const stageClasses = [
+        'dialog-portrait-stage',
+        'is-skin-stage',
+        !activeSkin.hasImage && !activeSkin.isVintage ? 'is-skin-missing' : '',
+        !activeSkin.hasImage && activeSkin.isVintage ? 'is-vintage-fallback' : ''
+      ].filter(Boolean).join(' ');
+
+      const statusText = activeSkin.hasImage
+        ? ''
+        : activeSkin.isVintage
+          ? 'Simulated Vintage Preview'
+          : 'Official render coming soon';
 
       dialogBodyEl.innerHTML = `
         <div class="dialog-portrait-col">
-          <div class="dialog-portrait-stage" style="--dialog-glow-a: ${escapeHtml(char.accent[0])}44;">
-            <img src="${escapeHtml(char.image)}" alt="${escapeHtml(char.name)} official render" width="250" height="250">
-          </div>
+          <figure class="skin-preview-figure">
+            <div class="${stageClasses}" data-skin-stage style="--dialog-glow-a: ${escapeHtml(char.accent[0])}44;">
+              <img data-skin-preview-img src="${escapeHtml(activeSkin.hasImage ? activeSkin.image : char.image)}" alt="${escapeHtml(char.name)} — ${escapeHtml(activeSkin.name)} skin render" width="250" height="250">
+              <span class="skin-status-badge" data-skin-status-badge ${activeSkin.hasImage ? 'hidden' : ''}>${escapeHtml(statusText)}</span>
+            </div>
+            ${skins.length > 1 ? `
+              <figcaption class="skin-preview-bar">
+                <button type="button" class="skin-step-btn" data-skin-step="-1" aria-label="Previous skin">‹</button>
+                <div class="skin-preview-caption" aria-live="polite">
+                  <strong class="skin-preview-name" data-skin-preview-name>${escapeHtml(activeSkin.name)}</strong>
+                  <span class="skin-preview-meta" data-skin-preview-meta>${escapeHtml(activeSkin.tag)} · ${activeSkin.index + 1} / ${activeSkin.total}</span>
+                </div>
+                <button type="button" class="skin-step-btn" data-skin-step="1" aria-label="Next skin">›</button>
+              </figcaption>
+            ` : ''}
+          </figure>
           <div class="fact-list">
             <div class="fact-item">
               <span class="fact-label">Mastery Reward</span>
               <span class="fact-value">${quests.length ? 'Vintage Skin' : 'N/A (NPC)'}</span>
             </div>
             <div class="fact-item">
-              <span class="fact-label">Total Skins</span>
-              <span class="fact-value">${skins.length} Skins</span>
+              <span class="fact-label">Skin Previews</span>
+              <span class="fact-value">${previewCount} / ${skins.length} Renders</span>
             </div>
           </div>
         </div>
         <div class="dialog-info-col">
           <section class="dialog-block">
-            <h2>Official Mastery Quests</h2>
-            ${questsHtml}
+            <h2>Official Skins (${skins.length}) <span>Click any skin to preview</span></h2>
+            <div class="skins-chip-list" role="group" aria-label="${escapeHtml(char.name)} skins">${skinsHtml}</div>
           </section>
           <section class="dialog-block">
-            <h2>Official Skins (${skins.length})</h2>
-            <div class="skins-chip-list">${skinsHtml}</div>
+            <h2>Official Mastery Quests</h2>
+            ${questsHtml}
           </section>
         </div>
       `;
@@ -1431,12 +1560,21 @@
       `).join('');
 
       const reqHtml = char.requirements.map((r) => `<li><span class="req-bullet" aria-hidden="true"></span><span>${escapeHtml(r)}</span></li>`).join('');
+      const activeProfileSkin = getSkinInfo(char, getActiveSkinName(char.id));
+      const profilePortraitImg = activeProfileSkin.hasImage ? activeProfileSkin.image : char.image;
+      const profileHasSkins = (MASTERY[char.id]?.skins?.length || 0) > 1;
 
       dialogBodyEl.innerHTML = `
         <div class="dialog-portrait-col">
           <div class="dialog-portrait-stage" style="--dialog-glow-a: ${escapeHtml(char.accent[0])}44;">
-            <img src="${escapeHtml(char.image)}" alt="${escapeHtml(char.name)} official render" width="250" height="250">
+            <img src="${escapeHtml(profilePortraitImg)}" alt="${escapeHtml(char.name)}${activeProfileSkin.isDefault ? ' official render' : ` — ${escapeHtml(activeProfileSkin.name)} skin render`}" width="250" height="250">
           </div>
+          ${profileHasSkins ? `
+            <div class="profile-skin-shortcut">
+              <span class="profile-skin-current">${activeProfileSkin.isDefault ? `${char.skinsCount} Skins Available` : `Skin: ${escapeHtml(activeProfileSkin.name)}`}</span>
+              <button type="button" class="btn btn-sm btn-secondary" data-dialog-mode="mastery">Preview Skins →</button>
+            </div>
+          ` : ''}
           ${char.quote ? `<blockquote class="dialog-quote">“${escapeHtml(char.quote)}”</blockquote>` : ''}
           <div class="fact-list">
             <div class="fact-item"><span class="fact-label">Hearts</span><span class="fact-value">${formatHearts(char.hearts)} (${char.hearts})</span></div>
@@ -2729,6 +2867,25 @@
       populateDialog(cid, 'mastery');
     });
 
+    // Skin preview selection & cycling inside dialog
+    dialogBodyEl?.addEventListener('click', (e) => {
+      const skinBtn = e.target.closest('button[data-preview-skin]');
+      if (skinBtn && state.activeDialogId) {
+        updateDialogSkinPreview(state.activeDialogId, skinBtn.dataset.previewSkin);
+        return;
+      }
+      const stepBtn = e.target.closest('button[data-skin-step]');
+      if (stepBtn && state.activeDialogId) {
+        const skins = MASTERY[state.activeDialogId]?.skins || ['Default'];
+        if (skins.length > 1) {
+          const currIdx = Math.max(0, skins.indexOf(getActiveSkinName(state.activeDialogId)));
+          const delta = Number(stepBtn.dataset.skinStep) || 1;
+          const nextIdx = (currIdx + delta + skins.length) % skins.length;
+          updateDialogSkinPreview(state.activeDialogId, skins[nextIdx]);
+        }
+      }
+    });
+
     // Global click delegation
     document.addEventListener('click', (e) => {
       const hubBtn = e.target.closest('[data-open-hub]');
@@ -2832,6 +2989,19 @@
           const nextIdx = (currIdx + (e.key === 'ArrowRight' ? 1 : -1) + modes.length) % modes.length;
           populateDialog(state.activeDialogId, modes[nextIdx]);
           dialogModeTabs[nextIdx]?.focus();
+          return;
+        }
+      }
+      if (e.target.closest('.skins-chip-list') && state.activeDialogId) {
+        const skins = MASTERY[state.activeDialogId]?.skins || ['Default'];
+        if (skins.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+          e.preventDefault();
+          e.stopPropagation();
+          const currIdx = Math.max(0, skins.indexOf(getActiveSkinName(state.activeDialogId)));
+          const nextIdx = (currIdx + (e.key === 'ArrowRight' ? 1 : -1) + skins.length) % skins.length;
+          updateDialogSkinPreview(state.activeDialogId, skins[nextIdx]);
+          const btns = dialogBodyEl?.querySelectorAll('button[data-preview-skin]');
+          btns?.[nextIdx]?.focus();
           return;
         }
       }

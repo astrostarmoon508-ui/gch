@@ -24,7 +24,10 @@ window.MASTERY_DATA = {
     ],
     "skinImages": {
       "Bedtime Bear": "images/skins/astro/bedtime-bear.png",
+      "Dreamweaver": "images/skins/astro/dreamweaver.webp",
+      "Golden Crescent": "images/skins/astro/golden-crescent.png",
       "North Star": "images/skins/astro/north-star.png",
+      "Rainbow-Time Astro": "images/skins/astro/rainbow-time-astro.png",
       "Scarlet Night": "images/skins/astro/scarlet-night.png",
       "Soothing Pollen": "images/skins/astro/soothing-pollen.png",
       "Star-Time Astro": "images/skins/astro/star-time-astro.png",
@@ -190,7 +193,7 @@ window.MASTERY_DATA = {
       "Scary Stylish": "images/skins/brusha/scary-stylish.png",
       "Autumn Palette": "images/skins/brusha/autumn-palette.png",
       "Figure Painter": "images/skins/brusha/figure-painter.png",
-      "Eggcelent Decorator": "images/skins/brusha/eggcelent-decorator.jpg",
+      "Eggcelent Decorator": "images/skins/brusha/eggcelent-decorator.png",
       "Golden Bristles": "images/skins/brusha/golden-bristles.png"
     }
   },

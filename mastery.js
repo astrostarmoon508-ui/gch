@@ -631,7 +631,9 @@ window.MASTERY_DATA = {
       "Served Eggy": "images/skins/pebble/served-eggy.png",
       "Extra Cheese": "images/skins/pebble/extra-cheese.png",
       "Gleeful Gift": "images/skins/pebble/gleeful-gift.png",
-      "Bunny Wabbit": "images/skins/pebble/bunny-wabbit.png"
+      "Bunny Wabbit": "images/skins/pebble/bunny-wabbit.png",
+      "Rainbow Time": "images/skins/pebble/rainbow-time.webp",
+      "Sleigh-Time": "images/skins/pebble/sleigh-time.png"
     }
   },
   "poppy": {

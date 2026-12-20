@@ -913,9 +913,12 @@ window.MASTERY_DATA = {
       "Chef Sprout": "images/skins/sprout/chef-sprout.png",
       "ChocoBerry": "images/skins/sprout/chocoberry.png",
       "Golden Berry": "images/skins/sprout/golden-berry.png",
+      "Holly Berry": "images/skins/sprout/holly-berry.png",
+      "Rainbow Time Sprout": "images/skins/sprout/rainbow-time-sprout.png",
       "Salted Caramel": "images/skins/sprout/salted-caramel.png",
       "Star-Time Sprout": "images/skins/sprout/star-time-sprout.png",
       "Sugary Shortcake": "images/skins/sprout/sugary-shortcake.png",
+      "Tasty Carrot": "images/skins/sprout/tasty-carrot.png",
       "Tenderheart Bear": "images/skins/sprout/tenderheart-bear.png",
       "Vintage Sprout": "images/skins/sprout/vintage-sprout.png"
     }

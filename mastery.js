@@ -56,6 +56,7 @@ window.MASTERY_DATA = {
     "skinImages": {
       "Vintage": "images/skins/bassie/vintage.png",
       "Belle Basket": "images/skins/bassie/belle-basket.png",
+      "Egg Hunting": "images/skins/bassie/egg-hunting.png",
       "Golden Basket": "images/skins/bassie/golden-basket.png",
       "Spring-Time": "images/skins/bassie/spring-time.png",
       "Sunflower Patch": "images/skins/bassie/sunflower-patch.png"

@@ -237,7 +237,13 @@
   // Machines & Simulator DOM
   const machinePillsEl = document.getElementById('machineSelectorPills');
   const machineShowcaseEl = document.getElementById('machineShowcase');
+  const machineSubtabs = Array.from(document.querySelectorAll('.machine-subtab[role="tab"]'));
+  const machineSubpanels = {
+    guide: document.getElementById('machineSubpanelGuide'),
+    sim: document.getElementById('machineSubpanelSim')
+  };
   const simModePillsEl = document.getElementById('simModePills');
+  const simSoundBtnEl = document.getElementById('simSoundBtn');
   const simToonSelectEl = document.getElementById('simToonSelect');
   const simTrinketSelectEl = document.getElementById('simTrinketSelect');
   const simStatChipsEl = document.getElementById('simStatChips');
@@ -2002,6 +2008,11 @@
 
         <p class="machine-state-caption">${escapeHtml(machine.stateNotes[state.machineViewState] || '')}</p>
 
+        <button type="button" class="machine-practice-cta" data-practice-machine="${escapeHtml(machine.id)}">
+          <span>Try ${escapeHtml(machine.name)} in Practice Sandbox</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
         <div class="machine-spawn-grid">
           ${machine.spawnRates
             .map(
@@ -2237,9 +2248,175 @@
     setSimFeedback('Press <strong>Start Extraction</strong> to test this machine with your selected Toon!');
   }
 
+  // ---- Web Audio API Synthesizer for Machine Simulator SFX ----
+  const simSfx = (() => {
+    let ctx = null;
+    let enabled = true;
+    let humOsc = null;
+    let humGain = null;
+    let humLfo = null;
+
+    function ensureCtx() {
+      if (!enabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function tone(freq, startOffset, duration, { type = 'sine', vol = 0.14, freqEnd = null } = {}) {
+      const c = ensureCtx();
+      if (!c) return;
+      const t0 = c.currentTime + startOffset;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (freqEnd !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t0 + duration);
+      }
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.02);
+    }
+
+    function noiseBurst(duration, { vol = 0.12, filterFreq = 900 } = {}) {
+      const c = ensureCtx();
+      if (!c) return;
+      const len = Math.max(1, Math.floor(c.sampleRate * duration));
+      const buffer = c.createBuffer(1, len, c.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = c.createBufferSource();
+      src.buffer = buffer;
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = filterFreq;
+      const g = c.createGain();
+      g.gain.setValueAtTime(vol, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + duration);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(c.destination);
+      src.start();
+    }
+
+    function stopHum() {
+      try { humOsc?.stop(); } catch {}
+      try { humLfo?.stop(); } catch {}
+      humOsc = null;
+      humGain = null;
+      humLfo = null;
+    }
+
+    function startHum(mode) {
+      stopHum();
+      const c = ensureCtx();
+      if (!c || mode === 'arcade') return;
+      humOsc = c.createOscillator();
+      humGain = c.createGain();
+      humLfo = c.createOscillator();
+      const lfoGain = c.createGain();
+
+      humOsc.type = mode === 'treadmill' ? 'triangle' : 'sawtooth';
+      humOsc.frequency.value = mode === 'treadmill' ? 78 : 92;
+
+      const filter = c.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = mode === 'treadmill' ? 220 : 280;
+
+      humGain.gain.value = 0.028;
+      humLfo.frequency.value = mode === 'treadmill' ? 3.8 : 2.2;
+      lfoGain.gain.value = 0.012;
+
+      humLfo.connect(lfoGain);
+      lfoGain.connect(humGain.gain);
+      humOsc.connect(filter);
+      filter.connect(humGain);
+      humGain.connect(c.destination);
+
+      humOsc.start();
+      humLfo.start();
+    }
+
+    function updateHum(progressRatio, sprinting) {
+      if (!humOsc || !ctx) return;
+      const base = state.simMode === 'treadmill' ? (sprinting ? 108 : 78) : 92;
+      humOsc.frequency.setTargetAtTime(base + progressRatio * 55, ctx.currentTime, 0.08);
+      if (humLfo) {
+        const rate = state.simMode === 'treadmill' ? (sprinting ? 6.2 : 3.8) : 2.2 + progressRatio * 2.4;
+        humLfo.frequency.setTargetAtTime(rate, ctx.currentTime, 0.08);
+      }
+    }
+
+    return {
+      isEnabled: () => enabled,
+      setEnabled(val) {
+        enabled = Boolean(val);
+        if (!enabled) stopHum();
+        else if (sim.running) startHum(state.simMode);
+      },
+      startHum,
+      updateHum,
+      stopHum,
+      start() {
+        tone(220, 0, 0.09, { type: 'triangle', vol: 0.12, freqEnd: 440 });
+        tone(440, 0.07, 0.11, { type: 'sine', vol: 0.1 });
+      },
+      alert() {
+        // Iconic crisp Skill Check warning chime
+        tone(1174.66, 0, 0.09, { type: 'triangle', vol: 0.16 }); // D6
+        tone(1760.0, 0.075, 0.14, { type: 'sine', vol: 0.18 }); // A6
+      },
+      great() {
+        // Bright rewarding Great Job sparkle arpeggio
+        tone(1046.5, 0, 0.11, { type: 'triangle', vol: 0.15 });    // C6
+        tone(1318.51, 0.055, 0.12, { type: 'triangle', vol: 0.15 }); // E6
+        tone(1567.98, 0.11, 0.14, { type: 'sine', vol: 0.16 });      // G6
+        tone(2093.0, 0.165, 0.24, { type: 'sine', vol: 0.17 });      // C7
+      },
+      good() {
+        tone(783.99, 0, 0.09, { type: 'triangle', vol: 0.13 });  // G5
+        tone(987.77, 0.065, 0.14, { type: 'sine', vol: 0.14 });  // B5
+      },
+      miss() {
+        // Dandy's World valve-pop / buzzer + Twisted alert bang
+        tone(185, 0, 0.28, { type: 'sawtooth', vol: 0.17, freqEnd: 72 });
+        tone(138, 0.03, 0.26, { type: 'square', vol: 0.1, freqEnd: 58 });
+        noiseBurst(0.22, { vol: 0.18, filterFreq: 750 });
+      },
+      dropletTap(step, total) {
+        const ratio = Math.min(1, step / Math.max(1, total));
+        const base = 420 + ratio * 480;
+        tone(base, 0, 0.08, { type: 'sine', vol: 0.15, freqEnd: base * 1.45 });
+      },
+      flap() {
+        tone(310, 0, 0.08, { type: 'square', vol: 0.08, freqEnd: 620 });
+      },
+      coin() {
+        tone(987.77, 0, 0.07, { type: 'square', vol: 0.1 });     // B5
+        tone(1318.51, 0.065, 0.18, { type: 'square', vol: 0.11 }); // E6
+      },
+      complete() {
+        // Machine 100% completion fanfare
+        tone(523.25, 0, 0.14, { type: 'triangle', vol: 0.15 });      // C5
+        tone(659.25, 0.09, 0.14, { type: 'triangle', vol: 0.15 });   // E5
+        tone(783.99, 0.18, 0.16, { type: 'triangle', vol: 0.16 });   // G5
+        tone(1046.5, 0.27, 0.42, { type: 'sine', vol: 0.18 });       // C6
+        tone(1318.51, 0.29, 0.38, { type: 'sine', vol: 0.12 });      // E6
+      }
+    };
+  })();
+
   function stopMachineSim(updateButton = true) {
     sim.running = false;
     sim.sprinting = false;
+    simSfx.stopHum();
     if (sim.rafId) {
       cancelAnimationFrame(sim.rafId);
       sim.rafId = null;
@@ -2255,6 +2432,8 @@
     if (sim.progress >= 45) resetMachineSim();
     sim.running = true;
     sim.lastTs = performance.now();
+    simSfx.start();
+    simSfx.startHum(state.simMode);
     if (simStartBtnEl) simStartBtnEl.textContent = 'Pause';
     if (simActionBtnEl) simActionBtnEl.disabled = false;
     setSimFeedback(
@@ -2271,6 +2450,7 @@
   function spawnDefaultOrCircleCheck() {
     const s = getSimToonStats();
     sim.checkActive = true;
+    simSfx.alert();
     if (state.simMode === 'default') {
       sim.needlePos = 0;
       sim.zoneWidth = Math.min(44, Math.max(11, Math.round((s.scSize / 250) * 34)));
@@ -2290,6 +2470,7 @@
 
     if (state.simMode === 'arcade') {
       sim.birdVy = -215;
+      simSfx.flap();
       return;
     }
 
@@ -2300,7 +2481,10 @@
         sim.checkActive = false;
         sim.greatCount += 1;
         sim.nextCheckAt = sim.elapsed + 3.8;
+        simSfx.great();
         setSimFeedback(`<strong>GREAT JOB!</strong> Sweat droplet cleared (${sim.dropletTarget}/${sim.dropletTarget} clicks) — keep running!`, 'great');
+      } else {
+        simSfx.dropletTap(sim.dropletClicks, sim.dropletTarget);
       }
       renderSimStage();
       return;
@@ -2319,13 +2503,16 @@
       if (sim.needlePos >= greatStart && sim.needlePos <= greatEnd) {
         sim.greatCount += 1;
         sim.progress = Math.min(45, sim.progress + s.greatUnits);
+        simSfx.great();
         setSimFeedback(`<strong>GREAT JOB!</strong> +${((s.greatUnits / 45) * 100).toFixed(1)}% instant progress!`, 'great');
       } else if (sim.needlePos >= sim.zoneStart && sim.needlePos <= zoneEnd) {
         sim.goodCount += 1;
+        simSfx.good();
         setSimFeedback('<strong>GOOD JOB!</strong> Clean extraction—keep going!', 'good');
       } else {
         sim.missCount += 1;
         sim.pauseUntil = sim.elapsed + 1.2;
+        simSfx.miss();
         setSimFeedback('<strong>MISS!</strong> Extraction paused briefly &amp; nearby Twisteds alerted!', 'miss');
       }
     } else if (state.simMode === 'circle') {
@@ -2340,13 +2527,16 @@
         sim.greatCount += 1;
         const circleBonus = s.greatUnits * 1.15;
         sim.progress = Math.min(45, sim.progress + circleBonus);
+        simSfx.great();
         setSimFeedback(`<strong>GREAT JOB! (GOLD RIM)</strong> +${((circleBonus / 45) * 100).toFixed(1)}% progress!`, 'great');
       } else if (sim.ringRadius > greatOuter && sim.ringRadius <= goodOuter) {
         sim.goodCount += 1;
+        simSfx.good();
         setSimFeedback('<strong>GOOD JOB!</strong> Hit the Light Grey ring cleanly!', 'good');
       } else {
         sim.missCount += 1;
         sim.pauseUntil = sim.elapsed + 1.2;
+        simSfx.miss();
         setSimFeedback('<strong>MISS!</strong> Ring missed the target zone—Twisteds alerted!', 'miss');
       }
     }
@@ -2521,6 +2711,7 @@
             sim.missCount += 1;
             sim.pauseUntil = sim.elapsed + 1.2;
             sim.nextCheckAt = sim.elapsed + 2.4;
+            simSfx.miss();
             setSimFeedback('<strong>MISS!</strong> Needle passed the end of the bar—Twisteds alerted!', 'miss');
           }
         } else {
@@ -2532,6 +2723,7 @@
             sim.missCount += 1;
             sim.pauseUntil = sim.elapsed + 1.2;
             sim.nextCheckAt = sim.elapsed + 2.4;
+            simSfx.miss();
             setSimFeedback('<strong>MISS!</strong> Ring reached the center—Twisteds alerted!', 'miss');
           }
         }
@@ -2558,6 +2750,7 @@
           sim.missCount += 1;
           sim.slowUntil = sim.elapsed + 3.5;
           sim.nextCheckAt = sim.elapsed + 4.5;
+          simSfx.miss();
           setSimFeedback('<strong>FAILED DROPLET!</strong> Ejected with -70%/-80% speed penalty (no sprinting)!', 'miss');
         }
       }
@@ -2589,6 +2782,7 @@
             p.coinCollected = true;
             sim.greatCount += 1;
             sim.progress = Math.min(45, sim.progress + s.greatUnits);
+            simSfx.coin();
             setSimFeedback(`<strong>COIN GRABBED! (GREAT JOB)</strong> +${((s.greatUnits / 45) * 100).toFixed(1)}% progress!`, 'great');
           }
         }
@@ -2596,6 +2790,7 @@
           p.passed = true;
           if (!p.coinCollected) {
             sim.goodCount += 1;
+            simSfx.good();
             setSimFeedback('<strong>GOOD JOB!</strong> Cleared seaweed gap!', 'good');
           }
         }
@@ -2604,6 +2799,7 @@
 
       if (crashed) {
         sim.missCount += 1;
+        simSfx.miss();
         updateSimScoreboard();
         renderSimStage();
         stopMachineSim(true);
@@ -2615,11 +2811,14 @@
       }
     }
 
+    simSfx.updateHum(Math.min(1, sim.progress / 45), sim.sprinting);
+
     if (sim.progress >= 45) {
       sim.progress = 45;
       updateSimScoreboard();
       renderSimStage();
       stopMachineSim(true);
+      simSfx.complete();
       setSimFeedback(
         `<strong>MACHINE 100% COMPLETE!</strong> Finished in <strong>${sim.elapsed.toFixed(1)}s</strong> (${sim.greatCount} Great, ${sim.goodCount} Good, ${sim.missCount} Miss).`,
         'great'
@@ -2664,6 +2863,44 @@
       panel?.addEventListener('beforematch', () => switchHub(key));
     });
 
+    // Machines sub-tabs (Visual Guide vs Practice Sandbox)
+    function switchMachineSubtab(subtabKey, { focusTab = false } = {}) {
+      const targetKey = subtabKey === 'sim' ? 'sim' : 'guide';
+      if (targetKey !== 'sim' && sim.running) {
+        stopMachineSim(true);
+      }
+      machineSubtabs.forEach((tab) => {
+        const isActive = tab.dataset.machineSubtab === targetKey;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        if (isActive && focusTab) tab.focus();
+      });
+      Object.entries(machineSubpanels).forEach(([key, panel]) => {
+        if (!panel) return;
+        if (key === targetKey) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', 'until-found');
+      });
+    }
+
+    machineSubtabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => switchMachineSubtab(tab.dataset.machineSubtab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          let nextIdx = idx;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % machineSubtabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + machineSubtabs.length) % machineSubtabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = machineSubtabs.length - 1;
+          switchMachineSubtab(machineSubtabs[nextIdx].dataset.machineSubtab, { focusTab: true });
+        }
+      });
+    });
+
+    Object.entries(machineSubpanels).forEach(([key, panel]) => {
+      panel?.addEventListener('beforematch', () => switchMachineSubtab(key));
+    });
+
     // Machines tab controls
     machinePillsEl?.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-machine-id]');
@@ -2680,6 +2917,17 @@
     });
 
     machineShowcaseEl?.addEventListener('click', (e) => {
+      const practiceBtn = e.target.closest('button[data-practice-machine]');
+      if (practiceBtn) {
+        const machine = MACHINES.find((m) => m.id === practiceBtn.dataset.practiceMachine);
+        if (machine && machine.simulatorType) {
+          state.simMode = machine.simulatorType;
+          syncSimModeUI();
+          resetMachineSim();
+        }
+        switchMachineSubtab('sim');
+        return;
+      }
       const viewBtn = e.target.closest('button[data-machine-view]');
       if (viewBtn) {
         state.machineViewState = viewBtn.dataset.machineView;
@@ -2695,6 +2943,14 @@
     });
 
     // Simulator controls
+    simSoundBtnEl?.addEventListener('click', () => {
+      const next = !simSfx.isEnabled();
+      simSfx.setEnabled(next);
+      simSoundBtnEl.setAttribute('aria-pressed', String(next));
+      simSoundBtnEl.textContent = next ? '🔊 SFX On' : '🔇 SFX Off';
+      if (next) simSfx.good();
+    });
+
     simModePillsEl?.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-sim-mode]');
       if (!btn) return;
@@ -2885,6 +3141,80 @@
         }
       }
     });
+
+    // Mobile navigation drawer (<dialog> + scroll-snap swipe-to-dismiss)
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+    const mobileNavOpenBtn = document.getElementById('mobileNavOpen');
+    const mobileNavCloseBtn = document.getElementById('mobileNavClose');
+    const mobileNavScroller = mobileNavDrawer?.querySelector('.mobile-nav-scroller');
+    const mobileNavSheet = mobileNavDrawer?.querySelector('.mobile-nav-sheet');
+
+    if (mobileNavDrawer && mobileNavOpenBtn && mobileNavCloseBtn && mobileNavScroller && mobileNavSheet) {
+      let drawerClosing = false;
+
+      async function openMobileDrawer() {
+        drawerClosing = false;
+        mobileNavDrawer.showModal();
+        mobileNavScroller.scrollTo({ left: 0, behavior: 'instant' });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        mobileNavScroller.scrollTo({ left: mobileNavScroller.scrollWidth, behavior: 'auto' });
+      }
+
+      function closeMobileDrawer() {
+        if (!mobileNavDrawer.open || drawerClosing) return;
+        drawerClosing = true;
+        mobileNavScroller.scrollTo({ left: 0, behavior: 'auto' });
+      }
+
+      const visibleThreshold = 1 / Math.max(320, window.innerWidth);
+      const drawerObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          if (entry.intersectionRatio < visibleThreshold && mobileNavDrawer.open && drawerClosing) {
+            drawerClosing = false;
+            mobileNavDrawer.close();
+            mobileNavOpenBtn.setAttribute('aria-expanded', 'false');
+          } else if (entry.intersectionRatio === 1) {
+            mobileNavOpenBtn.setAttribute('aria-expanded', 'true');
+          } else if (entry.intersectionRatio < visibleThreshold && mobileNavDrawer.open && mobileNavOpenBtn.getAttribute('aria-expanded') === 'true') {
+            mobileNavDrawer.close();
+            mobileNavOpenBtn.setAttribute('aria-expanded', 'false');
+          }
+        },
+        { root: mobileNavDrawer, threshold: [visibleThreshold, 1] }
+      );
+      drawerObserver.observe(mobileNavSheet);
+
+      if (!CSS.supports('animation-timeline: scroll()')) {
+        mobileNavScroller.addEventListener('scroll', () => {
+          const w = mobileNavSheet.offsetWidth || 1;
+          const ratio = Math.max(0, Math.min(1, mobileNavScroller.scrollLeft / w));
+          mobileNavDrawer.style.setProperty('--drawer-backdrop', String(ratio));
+        });
+      }
+
+      mobileNavOpenBtn.addEventListener('click', openMobileDrawer);
+      mobileNavCloseBtn.addEventListener('click', closeMobileDrawer);
+      mobileNavDrawer.addEventListener('click', (e) => {
+        if (!mobileNavSheet.contains(e.target)) closeMobileDrawer();
+      });
+      mobileNavDrawer.addEventListener('cancel', (e) => {
+        if (e.cancelable) {
+          e.preventDefault();
+          closeMobileDrawer();
+        }
+      });
+      mobileNavDrawer.addEventListener('close', () => {
+        drawerClosing = false;
+        mobileNavOpenBtn.setAttribute('aria-expanded', 'false');
+      });
+      mobileNavSheet.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-open-hub]');
+        if (!link) return;
+        mobileNavDrawer.close();
+      });
+    }
 
     // Global click delegation
     document.addEventListener('click', (e) => {

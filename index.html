@@ -36,8 +36,36 @@
           <li><a href="#hub" data-open-hub="reference">Items &amp; Cards</a></li>
         </ul>
       </nav>
+
+      <button type="button" id="mobileNavOpen" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
     </div>
   </header>
+
+  <dialog id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Navigation menu">
+    <div class="mobile-nav-scroller">
+      <nav class="mobile-nav-sheet" aria-label="Mobile navigation">
+        <div class="mobile-nav-head">
+          <span class="mobile-nav-brand">Dandy's World</span>
+          <button type="button" id="mobileNavClose" class="mobile-nav-close" aria-label="Close navigation menu" autofocus>✕</button>
+        </div>
+        <ul class="mobile-nav-list">
+          <li><a href="#hub" data-open-hub="toons">Toons</a></li>
+          <li><a href="#hub" data-open-hub="twisteds">Twisteds</a></li>
+          <li><a href="#hub" data-open-hub="trinkets">Trinkets</a></li>
+          <li><a href="#hub" data-open-hub="machines">Machines &amp; Sim</a></li>
+          <li><a href="#hub" data-open-hub="compare">Compare &amp; Calc</a></li>
+          <li><a href="#hub" data-open-hub="squad">8-Toon Squad</a></li>
+          <li><a href="#hub" data-open-hub="reference">Items &amp; Cards</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="top">
     <!-- Hero Section -->
@@ -330,31 +358,49 @@
       <!-- TAB PANEL 4: MACHINES VISUAL GUIDE & LIVE SIMULATOR -->
       <div id="panel-machines" role="tabpanel" aria-labelledby="tab-machines" hidden="until-found">
         <div class="hub-panel-inner">
-          <div class="section-heading">
-            <h2>Machines Visual Guide &amp; Simulator</h2>
-            <p id="machineStatus" class="results-status" aria-live="polite">7 Machine Types · Interactive schematics &amp; live Skill Check practice</p>
-          </div>
-
-          <div class="controls-panel is-machine-panel">
-            <div class="field-group">
-              <label>Select a Machine Type to Inspect</label>
-              <div id="machineSelectorPills" class="filter-pills" role="group" aria-label="Select machine type"></div>
+          <div class="section-heading machine-heading-bar">
+            <div>
+              <h2>Machines Visual Guide &amp; Simulator</h2>
+              <p id="machineStatus" class="results-status" aria-live="polite">7 Machine Types · Interactive schematics &amp; live Skill Check practice</p>
+            </div>
+            <div class="machine-subtabs" role="tablist" aria-label="Machines workspace view">
+              <button type="button" role="tab" id="machineSubtabGuide" class="machine-subtab" data-machine-subtab="guide" aria-controls="machineSubpanelGuide" aria-selected="true" tabindex="0">
+                <span>Visual Guide</span>
+                <span class="subtab-pill">7</span>
+              </button>
+              <button type="button" role="tab" id="machineSubtabSim" class="machine-subtab" data-machine-subtab="sim" aria-controls="machineSubpanelSim" aria-selected="false" tabindex="-1">
+                <span>Practice Sandbox</span>
+                <span class="subtab-pill is-live">Live</span>
+              </button>
             </div>
           </div>
 
-          <div id="machineShowcase" class="machine-showcase"></div>
+          <div id="machineSubpanelGuide" role="tabpanel" aria-labelledby="machineSubtabGuide">
+            <div class="controls-panel is-machine-panel">
+              <div class="field-group">
+                <label>Select a Machine Type to Inspect</label>
+                <div id="machineSelectorPills" class="filter-pills" role="group" aria-label="Select machine type"></div>
+              </div>
+            </div>
 
-          <section id="machineSimulatorCard" class="machine-sim-card" aria-label="Interactive Machine Practice Simulator">
+            <div id="machineShowcase" class="machine-showcase"></div>
+          </div>
+
+          <div id="machineSubpanelSim" role="tabpanel" aria-labelledby="machineSubtabSim" hidden="until-found">
+            <section id="machineSimulatorCard" class="machine-sim-card" aria-label="Interactive Machine Practice Simulator">
             <div class="machine-sim-head">
               <div>
                 <span class="sim-eyebrow">Interactive Practice Sandbox</span>
                 <h3>Try It Live — Machine &amp; Skill Check Simulator</h3>
               </div>
-              <div id="simModePills" class="filter-pills" role="group" aria-label="Simulator mechanic type">
-                <button type="button" class="filter-pill" data-sim-mode="default" aria-pressed="true">Default Bar</button>
-                <button type="button" class="filter-pill" data-sim-mode="circle" aria-pressed="false">Circle Ring</button>
-                <button type="button" class="filter-pill" data-sim-mode="treadmill" aria-pressed="false">Treadmill</button>
-                <button type="button" class="filter-pill" data-sim-mode="arcade" aria-pressed="false">Swimmy Barnaby</button>
+              <div class="sim-head-actions">
+                <div id="simModePills" class="filter-pills" role="group" aria-label="Simulator mechanic type">
+                  <button type="button" class="filter-pill" data-sim-mode="default" aria-pressed="true">Default Bar</button>
+                  <button type="button" class="filter-pill" data-sim-mode="circle" aria-pressed="false">Circle Ring</button>
+                  <button type="button" class="filter-pill" data-sim-mode="treadmill" aria-pressed="false">Treadmill</button>
+                  <button type="button" class="filter-pill" data-sim-mode="arcade" aria-pressed="false">Swimmy Barnaby</button>
+                </div>
+                <button type="button" id="simSoundBtn" class="filter-pill sim-sound-btn" aria-pressed="true" title="Toggle simulator sound effects">🔊 SFX On</button>
               </div>
             </div>
 
@@ -422,6 +468,7 @@
               </div>
             </div>
           </section>
+          </div>
         </div>
       </div>
 

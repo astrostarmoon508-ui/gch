@@ -1044,7 +1044,9 @@ window.MASTERY_DATA = {
       "Star-Time": "images/skins/vee/star-time.webp",
       "Show-Time": "images/skins/vee/show-time.png",
       "Zapped Creation": "images/skins/vee/zapped-creation.png",
-      "Holiday Special": "images/skins/vee/holiday-special.png"
+      "Holiday Special": "images/skins/vee/holiday-special.png",
+      "Vee-ster Bunny": "images/skins/vee/vee-ster-bunny.png",
+      "Rainbow Time Vee": "images/skins/vee/rainbow-time-vee.png"
     }
   },
   "waxwell": {

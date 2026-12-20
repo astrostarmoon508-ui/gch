@@ -571,7 +571,11 @@ window.MASTERY_DATA = {
       "Midnight Sleeper": "images/skins/gourdy/midnight-sleeper.png",
       "Crinkling Leaves": "images/skins/gourdy/crinkling-leaves.png",
       "Lost Prince": "images/skins/gourdy/lost-prince.png",
-      "Fresh Fall": "images/skins/gourdy/fresh-fall.png"
+      "Fresh Fall": "images/skins/gourdy/fresh-fall.png",
+      "Spooky-Time": "images/skins/gourdy/spooky-time.png",
+      "QoM (Queens of Mischief)": "images/skins/gourdy/qom.png",
+      "Golden Pumpkin": "images/skins/gourdy/golden-pumpkin.png",
+      "Unearthed Spirit": "images/skins/gourdy/unearthed-spirit.png"
     }
   },
   "looey": {

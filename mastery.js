@@ -827,7 +827,9 @@ window.MASTERY_DATA = {
       "Cheer Bear": "images/skins/shelly/cheer-bear.png",
       "Violet Caster": "images/skins/shelly/violet-caster.png",
       "Fall Stroll": "images/skins/shelly/fall-stroll.png",
-      "Prehistoric Peppermint": "images/skins/shelly/prehistoric-peppermint.png"
+      "Prehistoric Peppermint": "images/skins/shelly/prehistoric-peppermint.png",
+      "Painted Eggshells": "images/skins/shelly/painted-eggshells.png",
+      "Rainbow-Time Shelly": "images/skins/shelly/rainbow-time-shelly.png"
     }
   },
   "shrimpo": {

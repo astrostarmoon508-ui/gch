@@ -114,7 +114,9 @@ window.MASTERY_DATA = {
       "Holly Lace": "images/skins/bobette/holly-lace.png",
       "Snow-Time": "images/skins/bobette/snow-time.png",
       "Hot Chocolate": "images/skins/bobette/hot-chocolate.png",
-      "Golden Bauble": "images/skins/bobette/golden-bauble.png"
+      "Golden Bauble": "images/skins/bobette/golden-bauble.png",
+      "Sleigh-Time": "images/skins/bobette/sleigh-time.webp",
+      "Winter Rescue": "images/skins/bobette/winter-rescue.png"
     }
   },
   "boxten": {

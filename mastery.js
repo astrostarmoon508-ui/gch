@@ -196,12 +196,15 @@ window.MASTERY_DATA = {
       "Winter Morning"
     ],
     "skinImages": {
+      "Vintage": "images/skins/brusha/vintage.png",
       "Gloomy Sleeper": "images/skins/brusha/gloomy-sleeper.png",
       "Scary Stylish": "images/skins/brusha/scary-stylish.png",
       "Autumn Palette": "images/skins/brusha/autumn-palette.png",
       "Figure Painter": "images/skins/brusha/figure-painter.png",
       "Eggcelent Decorator": "images/skins/brusha/eggcelent-decorator.png",
-      "Golden Bristles": "images/skins/brusha/golden-bristles.png"
+      "Messy Canvas": "images/skins/brusha/messy-canvas.png",
+      "Golden Bristles": "images/skins/brusha/golden-bristles.png",
+      "Winter Morning": "images/skins/brusha/winter-morning.png"
     }
   },
   "coal": {
@@ -228,7 +231,9 @@ window.MASTERY_DATA = {
       "Pretty Present": "images/skins/coal/pretty-present.png",
       "Snowy Rescue": "images/skins/coal/snowy-rescue.png",
       "Snow-Time": "images/skins/coal/snow-time.png",
-      "Golden Dust": "images/skins/coal/golden-dust.png"
+      "Golden Dust": "images/skins/coal/golden-dust.png",
+      "Sleigh-Time": "images/skins/coal/sleigh-time.png",
+      "Winter Rescue": "images/skins/coal/winter-rescue.png"
     }
   },
   "cocoa": {
@@ -252,8 +257,10 @@ window.MASTERY_DATA = {
     "skinImages": {
       "Vintage": "images/skins/cocoa/vintage.png",
       "Spring Outing": "images/skins/cocoa/spring-outing.png",
+      "Golden Bunny": "images/skins/cocoa/golden-bunny.png",
       "Spring-Time": "images/skins/cocoa/spring-time.png",
-      "Wildberry Delight": "images/skins/cocoa/wildberry-delight.png"
+      "Wildberry Delight": "images/skins/cocoa/wildberry-delight.png",
+      "Strawberry Paws": "images/skins/cocoa/strawberry-paws.png"
     }
   },
   "connie": {
@@ -283,7 +290,10 @@ window.MASTERY_DATA = {
       "Lilac Haunting": "images/skins/connie/lilac-haunting.png",
       "Ghastly Glow": "images/skins/connie/ghastly-glow.png",
       "Brisk Breeze": "images/skins/connie/brisk-breeze.png",
-      "Christmas Past": "images/skins/connie/christmas-past.png"
+      "Christmas Past": "images/skins/connie/christmas-past.png",
+      "Dawn Clouds": "images/skins/connie/dawn-clouds.png",
+      "Spooky-Time": "images/skins/connie/spooky-time.png",
+      "QoM (Queens of Mischief)": "images/skins/connie/qom.png"
     }
   },
   "cosmo": {
@@ -307,11 +317,13 @@ window.MASTERY_DATA = {
       "Share Bear"
     ],
     "skinImages": {
+      "Vintage": "images/skins/cosmo/vintage.png",
       "Caramel Drizzle": "images/skins/cosmo/caramel-drizzle.webp",
       "Berry Roll": "images/skins/cosmo/berry-roll.webp",
       "Dessertful Scientist": "images/skins/cosmo/dessertful-scientist.png",
       "Snow-Time": "images/skins/cosmo/snow-time.png",
       "Sweet Roll": "images/skins/cosmo/sweet-roll.png",
+      "Carrot Cake": "images/skins/cosmo/carrot-cake.png",
       "Share Bear": "images/skins/cosmo/share-bear.webp"
     }
   },
@@ -337,7 +349,9 @@ window.MASTERY_DATA = {
       "Vintage": "images/skins/eclipse/vintage.png",
       "Full Moon": "images/skins/eclipse/full-moon.png",
       "Little Red": "images/skins/eclipse/little-red.png",
-      "Howling Moonstone": "images/skins/eclipse/howling-moonstone.png"
+      "Howling Moonstone": "images/skins/eclipse/howling-moonstone.png",
+      "Spooky-Time": "images/skins/eclipse/spooky-time.png",
+      "QoM (Queens of Mischief)": "images/skins/eclipse/qom.png"
     }
   },
   "eggson": {
@@ -387,9 +401,15 @@ window.MASTERY_DATA = {
       "Potion Glass"
     ],
     "skinImages": {
+      "Vintage": "images/skins/finn/vintage.png",
       "Prismatic Pal": "images/skins/finn/prismatic-pal.webp",
       "Tacky Sweater": "images/skins/finn/tacky-sweater.png",
-      "Ice Fisher": "images/skins/finn/ice-fisher.png"
+      "Ice Fisher": "images/skins/finn/ice-fisher.png",
+      "Flowery Punch": "images/skins/finn/flowery-punch.png",
+      "Reef Explorer": "images/skins/finn/reef-explorer.png",
+      "Golden Fishbowl": "images/skins/finn/golden-fishbowl.png",
+      "Swimmy Finn": "images/skins/finn/swimmy-finn.png",
+      "Potion Glass": "images/skins/finn/potion-glass.png"
     }
   },
   "flutter": {
@@ -414,7 +434,9 @@ window.MASTERY_DATA = {
       "Vintage": "images/skins/flutter/vintage.png",
       "Vivid Monarch": "images/skins/flutter/vivid-monarch.png",
       "Frosty Fluff": "images/skins/flutter/frosty-fluff.png",
-      "Spring-Time": "images/skins/flutter/spring-time.png"
+      "Spring-Time": "images/skins/flutter/spring-time.png",
+      "Rosy Maple Moth": "images/skins/flutter/rosy-maple-moth.png",
+      "Shadow Moth": "images/skins/flutter/shadow-moth.png"
     }
   },
   "flyte": {
@@ -465,9 +487,15 @@ window.MASTERY_DATA = {
       "Winter Blossom"
     ],
     "skinImages": {
+      "Vintage": "images/skins/gigi/vintage.png",
       "Rainy Day": "images/skins/gigi/rainy-day.webp",
       "Snowball Fight": "images/skins/gigi/snowball-fight.png",
-      "Wish Bear": "images/skins/gigi/wish-bear.png"
+      "Egg Thief": "images/skins/gigi/egg-thief.png",
+      "Wish Bear": "images/skins/gigi/wish-bear.png",
+      "Cherry Obsidian": "images/skins/gigi/cherry-obsidian.png",
+      "Cute Collector": "images/skins/gigi/cute-collector.png",
+      "Golden Gacha": "images/skins/gigi/golden-gacha.png",
+      "Painted Brain": "images/skins/gigi/painted-brain.png"
     }
   },
   "ginger": {
@@ -496,7 +524,8 @@ window.MASTERY_DATA = {
       "Sugar Cookie": "images/skins/ginger/sugar-cookie.png",
       "Snow-Time": "images/skins/ginger/snow-time.png",
       "Golden Cookie": "images/skins/ginger/golden-cookie.png",
-      "New Years": "images/skins/ginger/new-years.png"
+      "New Years": "images/skins/ginger/new-years.png",
+      "Sleigh-Time": "images/skins/ginger/sleigh-time.png"
     }
   },
   "glisten": {
@@ -518,10 +547,12 @@ window.MASTERY_DATA = {
       "Perfect Petals"
     ],
     "skinImages": {
+      "Vintage": "images/skins/glisten/vintage.png",
       "Cozy Sweater": "images/skins/glisten/cozy-sweater.png",
       "Crimson Imp": "images/skins/glisten/crimson-imp.png",
       "Wrapped Chic": "images/skins/glisten/wrapped-chic.png",
-      "Sparkling Snow": "images/skins/glisten/sparkling-snow.png"
+      "Sparkling Snow": "images/skins/glisten/sparkling-snow.png",
+      "Perfect Petals": "images/skins/glisten/perfect-petals.png"
     }
   },
   "goob": {
@@ -546,7 +577,11 @@ window.MASTERY_DATA = {
     "skinImages": {
       "Vintage": "images/skins/goob/vintage.png",
       "Fun Partygoer": "images/skins/goob/fun-partygoer.png",
-      "Special Spaghetti": "images/skins/goob/special-spaghetti.png"
+      "Special Spaghetti": "images/skins/goob/special-spaghetti.png",
+      "Neapolitan": "images/skins/goob/neapolitan.png",
+      "Garden Blossoms": "images/skins/goob/garden-blossoms.png",
+      "Fuzzy Beast": "images/skins/goob/fuzzy-beast.png",
+      "Holiday Hopper": "images/skins/goob/holiday-hopper.png"
     }
   },
   "gourdy": {
@@ -609,7 +644,10 @@ window.MASTERY_DATA = {
       "Swirling Mix Up": "images/skins/looey/swirling-mix-up.png",
       "Show-Time": "images/skins/looey/show-time.png",
       "Creepy Clown": "images/skins/looey/creepy-clown.png",
-      "Marching Band": "images/skins/looey/marching-band.png"
+      "Marching Band": "images/skins/looey/marching-band.png",
+      "Funny Bunny": "images/skins/looey/funny-bunny.png",
+      "Pastel Patterns": "images/skins/looey/pastel-patterns.png",
+      "Scribbled Prank": "images/skins/looey/scribbled-prank.png"
     }
   },
   "pebble": {
@@ -698,12 +736,15 @@ window.MASTERY_DATA = {
       "Curious Stranger"
     ],
     "skinImages": {
+      "Vintage": "images/skins/razzle-dazzle/vintage.png",
       "SeaFoam": "images/skins/razzle-dazzle/seafoam.webp",
       "Show-Time": "images/skins/razzle-dazzle/show-time.png",
       "Radiant Dream": "images/skins/razzle-dazzle/radiant-dream.png",
       "Matcha Morning": "images/skins/razzle-dazzle/matcha-morning.png",
       "Cozy Christmas": "images/skins/razzle-dazzle/cozy-christmas.png",
-      "Giftwrap and Ribbons": "images/skins/razzle-dazzle/giftwrap-and-ribbons.png"
+      "Giftwrap and Ribbons": "images/skins/razzle-dazzle/giftwrap-and-ribbons.png",
+      "Spring Formal": "images/skins/razzle-dazzle/spring-formal.png",
+      "Curious Stranger": "images/skins/razzle-dazzle/curious-stranger.png"
     }
   },
   "ribecca": {
@@ -726,8 +767,13 @@ window.MASTERY_DATA = {
       "Marigold Bloom"
     ],
     "skinImages": {
+      "Vintage": "images/skins/ribecca/vintage.png",
       "Skele-Kitty": "images/skins/ribecca/skele-kitty.png",
-      "Haunted Topic": "images/skins/ribecca/haunted-topic.png"
+      "Haunted Topic": "images/skins/ribecca/haunted-topic.png",
+      "Spooky-Time": "images/skins/ribecca/spooky-time.png",
+      "Golden Skeleton": "images/skins/ribecca/golden-skeleton.png",
+      "QoM (Queens of Mischief)": "images/skins/ribecca/qom.png",
+      "Marigold Bloom": "images/skins/ribecca/marigold-bloom.png"
     }
   },
   "rodger": {
@@ -756,7 +802,8 @@ window.MASTERY_DATA = {
       "Ebony Detective": "images/skins/rodger/ebony-detective.webp",
       "Festive Detective": "images/skins/rodger/festive-detective.png",
       "List Maker": "images/skins/rodger/list-maker.png",
-      "Research-mobile": "images/skins/rodger/research-mobile.png"
+      "Research-mobile": "images/skins/rodger/research-mobile.png",
+      "Violet Debonair": "images/skins/rodger/violet-debonair.webp"
     }
   },
   "rudie": {
@@ -783,7 +830,9 @@ window.MASTERY_DATA = {
       "BlueBell": "images/skins/rudie/bluebell.png",
       "Holly Jolly": "images/skins/rudie/holly-jolly.png",
       "Snow-Time": "images/skins/rudie/snow-time.png",
-      "Golden Antlers": "images/skins/rudie/golden-antlers.png"
+      "Golden Antlers": "images/skins/rudie/golden-antlers.png",
+      "Winter Rescue": "images/skins/rudie/winter-rescue.png",
+      "Sleigh-Time": "images/skins/rudie/sleigh-time.png"
     }
   },
   "scraps": {
@@ -806,8 +855,12 @@ window.MASTERY_DATA = {
       "Festive Frills"
     ],
     "skinImages": {
+      "Vintage": "images/skins/scraps/vintage.png",
       "Pastel Paper": "images/skins/scraps/pastel-paper.png",
-      "Crafty Calico": "images/skins/scraps/crafty-calico.png"
+      "Crafty Calico": "images/skins/scraps/crafty-calico.png",
+      "Rainbow Sherbet": "images/skins/scraps/rainbow-sherbet.png",
+      "Garden Bouquet": "images/skins/scraps/garden-bouquet.png",
+      "Wicked Stitch": "images/skins/scraps/wicked-stitch.png"
     }
   },
   "shelly": {
@@ -863,11 +916,13 @@ window.MASTERY_DATA = {
       "Wilted Daisies"
     ],
     "skinImages": {
+      "Vintage": "images/skins/shrimpo/vintage.png",
       "Dark Spikes": "images/skins/shrimpo/dark-spikes.webp",
       "Grumpy Bear": "images/skins/shrimpo/grumpy-bear.png",
       "Fairy Godmother": "images/skins/shrimpo/fairy-godmother.png",
       "Cranky Christmas": "images/skins/shrimpo/cranky-christmas.png",
-      "Bundled Up": "images/skins/shrimpo/bundled-up.png"
+      "Bundled Up": "images/skins/shrimpo/bundled-up.png",
+      "Wilted Daisies": "images/skins/shrimpo/wilted-daisies.png"
     }
   },
   "soulvester": {
@@ -892,7 +947,11 @@ window.MASTERY_DATA = {
     "skinImages": {
       "Vintage": "images/skins/soulvester/vintage.jpg",
       "Haunted Flame": "images/skins/soulvester/haunted-flame.png",
-      "Gourd Guard": "images/skins/soulvester/gourd-guard.png"
+      "Gourd Guard": "images/skins/soulvester/gourd-guard.png",
+      "Spooky-Time": "images/skins/soulvester/spooky-time.png",
+      "Golden Knight": "images/skins/soulvester/golden-knight.png",
+      "QoM (Queens of Mischief)": "images/skins/soulvester/qom.png",
+      "Found Knight": "images/skins/soulvester/found-knight.png"
     }
   },
   "sprout": {
@@ -950,7 +1009,12 @@ window.MASTERY_DATA = {
       "Reluctant Rocker",
       "Web Weaver"
     ],
-    "skinImages": {}
+    "skinImages": {
+      "Vintage": "images/skins/squirm/vintage.png",
+      "Spring Quilt": "images/skins/squirm/spring-quilt.png",
+      "Reluctant Rocker": "images/skins/squirm/reluctant-rocker.png",
+      "Web Weaver": "images/skins/squirm/web-weaver.png"
+    }
   },
   "teagan": {
     "quests": [
@@ -973,7 +1037,10 @@ window.MASTERY_DATA = {
     "skinImages": {
       "Vintage": "images/skins/teagan/vintage.png",
       "Purple Elegance": "images/skins/teagan/purple-elegance.png",
-      "Shining Wreath": "images/skins/teagan/shining-wreath.png"
+      "Shining Wreath": "images/skins/teagan/shining-wreath.png",
+      "Pastel Porcelain": "images/skins/teagan/pastel-porcelain.png",
+      "Camomile Sleeper": "images/skins/teagan/camomile-sleeper.png",
+      "Steeped Shadow": "images/skins/teagan/steeped-shadow.png"
     }
   },
   "tisha": {
@@ -1000,7 +1067,13 @@ window.MASTERY_DATA = {
     "skinImages": {
       "Vintage": "images/skins/tisha/vintage.png",
       "Lavender Maid": "images/skins/tisha/lavender-maid.png",
-      "Winter Mint": "images/skins/tisha/winter-mint.png"
+      "Winter Mint": "images/skins/tisha/winter-mint.png",
+      "Spring Cleaning": "images/skins/tisha/spring-cleaning.png",
+      "Golden Tissues": "images/skins/tisha/golden-tissues.png",
+      "Swift Service": "images/skins/tisha/swift-service.png",
+      "Dreary Muse": "images/skins/tisha/dreary-muse.webp",
+      "Mossy Stone": "images/skins/tisha/mossy-stone.png",
+      "Crystal Clean": "images/skins/tisha/crystal-clean.png"
     }
   },
   "toodles": {
@@ -1024,9 +1097,12 @@ window.MASTERY_DATA = {
     ],
     "skinImages": {
       "Vintage": "images/skins/toodles/vintage.png",
+      "Junior Detective": "images/skins/toodles/junior-detective.png",
       "Candy Critter": "images/skins/toodles/candy-critter.png",
+      "Dog Plush Onesie": "images/skins/toodles/dog-plush-onesie.png",
       "Festive Dress": "images/skins/toodles/festive-dress.png",
-      "Little Helper": "images/skins/toodles/little-helper.png"
+      "Little Helper": "images/skins/toodles/little-helper.png",
+      "Tea Party Guest": "images/skins/toodles/tea-party-guest.png"
     }
   },
   "vee": {
@@ -1075,7 +1151,11 @@ window.MASTERY_DATA = {
       "Villainous Casual",
       "Toxic Experiment"
     ],
-    "skinImages": {}
+    "skinImages": {
+      "Vintage": "images/skins/waxwell/vintage.png",
+      "Villainous Casual": "images/skins/waxwell/villainous-casual.png",
+      "Toxic Experiment": "images/skins/waxwell/toxic-experiment.png"
+    }
   },
   "yatta": {
     "quests": [
@@ -1106,7 +1186,8 @@ window.MASTERY_DATA = {
       "Guess What I Eat": "images/skins/yatta/guess-what-i-eat.png",
       "Choco Cones": "images/skins/yatta/choco-cones.png",
       "Infected Candy": "images/skins/yatta/infected-candy.png",
-      "Crinkled Confetti": "images/skins/yatta/crinkled-confetti.png"
+      "Crinkled Confetti": "images/skins/yatta/crinkled-confetti.png",
+      "Notta Phase": "images/skins/yatta/notta-phase.png"
     }
   }
 };

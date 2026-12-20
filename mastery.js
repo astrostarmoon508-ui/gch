@@ -170,7 +170,8 @@ window.MASTERY_DATA = {
       "Vintage": "images/skins/brightney/vintage.png",
       "Antique Shade": "images/skins/brightney/antique-shade.png",
       "Cozy Lighting": "images/skins/brightney/cozy-lighting.png",
-      "Bright Dawn": "images/skins/brightney/bright-dawn.png"
+      "Bright Dawn": "images/skins/brightney/bright-dawn.png",
+      "Batty Shade": "images/skins/brightney/batty-shade.png"
     }
   },
   "brusha": {

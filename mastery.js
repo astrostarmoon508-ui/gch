@@ -82,10 +82,13 @@ window.MASTERY_DATA = {
       "Inky Skull"
     ],
     "skinImages": {
+      "Vintage": "images/skins/blot/vintage.png",
       "Show-Time": "images/skins/blot/show-time.png",
       "Cozy Pink": "images/skins/blot/cozy-pink.png",
       "Sanguine Silence": "images/skins/blot/sanguine-silence.png",
-      "Chilly Penguin": "images/skins/blot/chilly-penguin.png"
+      "Chilly Penguin": "images/skins/blot/chilly-penguin.png",
+      "Fancy Frosting": "images/skins/blot/fancy-frosting.png",
+      "Inky Skull": "images/skins/blot/inky-skull.png"
     }
   },
   "bobette": {
